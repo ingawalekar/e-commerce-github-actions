@@ -7,12 +7,17 @@ on:
 
 jobs:
     deploy:
-        runs-on: self-hosted
+        if: github.ref == 'refs/heads/main'
+        runs-on:
+            - self-hosted
+            - Linux
+            - X64
+            - ecommerce-deploy
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
 
 
             - name: Run docker container
-              run: docker compose up -d --build --force-recreate
+              run: docker compose pull && docker compose up -d --force-recreate
               

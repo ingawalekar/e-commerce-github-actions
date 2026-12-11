@@ -4,6 +4,8 @@ name: DevSecOps
 
 on:
     push:
+        branches:
+            - main
 
 jobs:
     # Secrets Scan

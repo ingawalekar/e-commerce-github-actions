@@ -14,14 +14,14 @@ jobs:
 
             - name: Wait for services to be healthy
               run: |
-                timeout 120s sh -c 'until curl -fsS http://${{ secrets.EC2_HOST }}:8085/health > /dev/null; do sleep 2; done'
+                timeout 120s sh -c 'until curl -fsS http://${{ secrets.VPS_HOST }}:8085/health > /dev/null; do sleep 2; done'
 
             # Scan the running application 
             - name: OWASP ZAP Baseline Scan
               uses: zaproxy/action-baseline@v0.14.0
               with:
                 token: ${{ secrets.GITHUB_TOKEN }}
-                target: 'http://${{ secrets.EC2_HOST }}:8085'
+                target: 'http://${{ secrets.VPS_HOST }}:8085'
                 fail_action: false
                 allow_issue_writing: false
         

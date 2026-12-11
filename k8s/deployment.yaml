@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ecommerce
-          image: unixcloudexpertgsi/e-commerce-python:3d2b5a1f346152f6f9e8346b5e56fd53dd589ca1
+          image: unixcloudexpertgsi/e-commerce-python:662661ff5c344fc32fc51312c8cebca0a6e55bd6
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
